@@ -1,0 +1,23 @@
+{
+ "name": "Dâu - Tiếng Anh 5",
+ "short_name": "Dâu - Tiếng Anh 5",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#1a86dd",
+ "theme_color": "#1a86dd",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
