@@ -4638,26 +4638,9 @@ app.addEventListener('click', e => {
 addEventListener('hashchange', route);
 route();
 
-// ---------- Mã vào chơi ----------
-// Chỉ là lớp chắn nhẹ cho người có link; không phải khóa bảo mật. Đổi mã: thay GATE bằng SHA-256 của "ta5-dao:" + mã mới.
-const GATE = '854628738c835e0c484366a7e0ae491e62adc7e8d7cfb59216e3a85fff2c5ecc';
+// Lần đầu mở trang: hỏi tên để lưu tiến độ
 const askName = () => { if (!SAVE.who()) whoPanel(true); };
-const hashOf = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ta5-dao:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
-if (store.get('gate', '') === GATE) askName();
-else {
-  const box = document.createElement('div'); box.className = 'vpanel gatep';
-  box.innerHTML = `<form class="vcard" role="dialog" aria-label="Nhập mã vào chơi">${dauFish('gfish')}<h3>Nhập mã để vào chơi</h3>
-    <label class="vlab" for="gPass">Mã vào chơi<input class="search" id="gPass" type="password" inputmode="numeric" autocomplete="off" enterkeyhint="go"></label>
-    <p class="vwarn" id="gErr" role="alert" hidden>Mã chưa đúng, em nhập lại nhé.</p>
-    <button class="go" type="submit">Vào chơi</button></form>`;
-  document.body.appendChild(box); app.inert = true;
-  const inp = box.querySelector('#gPass');
-  box.querySelector('form').onsubmit = async e => {
-    e.preventDefault();
-    if (await hashOf(inp.value.trim()) !== GATE) { box.querySelector('#gErr').hidden = false; inp.select(); return; }
-    store.set('gate', GATE); app.inert = false; box.remove(); askName();
-  };
-}
+askName();
 }
 
 </script>
